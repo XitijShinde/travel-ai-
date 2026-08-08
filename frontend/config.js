@@ -8,4 +8,4 @@
 const API_BASE_URL =
   window.location.hostname === "localhost" || window.location.hostname === "127.0.0.1"
     ? "http://localhost:3000"
-    : "https://YOUR-RENDER-BACKEND-URL.onrender.com";
+    : "https://travel-ai-vkap.onrender.com";

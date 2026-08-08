@@ -1,0 +1,1484 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&family=Playfair+Display:wght@700&family=Roboto:wght@300;400;500;700&display=swap');
+
+/* --- Global Resets & Typography --- */
+body,
+html {
+    margin: 0;
+    padding: 0;
+    font-family: 'Roboto', sans-serif;
+    overflow-x: hidden;
+    /* Prevent horizontal scroll */
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: 'Playfair Display', serif;
+}
+
+/* --- Navigation Bar (Glassmorphic) --- */
+.navbar {
+    background-color: rgba(0, 0, 0, 0.4) !important;
+    /* Transparent dark base */
+    backdrop-filter: blur(10px);
+    /* Glass blur effect */
+    padding: 15px 40px !important;
+    transition: all 0.3s ease;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.navbar-brand {
+    display: flex;
+    align-items: center;
+}
+
+.navbar-image {
+    height: 45px;
+    width: 45px;
+    border-radius: 50%;
+    margin-right: 12px;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+}
+
+/* Brand Text: Clean White */
+.navbar-heading-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+/* Nav Links */
+.nav-link {
+    color: rgba(255, 255, 255, 0.9) !important;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-left: 20px;
+    position: relative;
+    transition: color 0.3s;
+    white-space: nowrap;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: #fc9c26 !important;
+}
+
+.nav-link::after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 2px;
+    bottom: 0;
+    left: 0;
+    background-color: #fc9c26;
+    transition: width 0.3s;
+}
+
+.nav-link:hover::after {
+    width: 100%;
+}
+
+
+/* --- Hero Section (Aesthetic) --- */
+.BackgroundHomePage {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    color: white;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+    background-color: #14100c;
+    /* Shows briefly under the image layer, avoids a white flash */
+}
+
+/* --- Hero background: Ken Burns zoom + glow orbs + film grain --- */
+.hero-media {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+}
+
+.hero-bg-image {
+    position: absolute;
+    inset: -20px;
+    background-image: url('hero_bg.png');
+    background-size: cover;
+    background-position: center;
+    filter: saturate(1.15) contrast(1.05);
+    animation: heroKenBurns 24s ease-in-out infinite alternate;
+    will-change: transform;
+}
+
+@keyframes heroKenBurns {
+    0% {
+        transform: scale(1) translate(0, 0);
+    }
+
+    100% {
+        transform: scale(1.14) translate(-1.5%, -1%);
+    }
+}
+
+.hero-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(100px);
+    opacity: 0.5;
+    pointer-events: none;
+}
+
+.hero-glow-1 {
+    width: 440px;
+    height: 440px;
+    background: #fc9c26;
+    top: -110px;
+    left: -80px;
+    animation: heroGlowFloat 10s ease-in-out infinite;
+}
+
+.hero-glow-2 {
+    width: 380px;
+    height: 380px;
+    background: #ff4d8d;
+    bottom: -120px;
+    right: -60px;
+    animation: heroGlowFloat 13s ease-in-out infinite reverse;
+}
+
+@keyframes heroGlowFloat {
+
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+
+    50% {
+        transform: translate(35px, -25px) scale(1.15);
+    }
+}
+
+.hero-gradient-overlay {
+    position: absolute;
+    inset: 0;
+    background:
+        radial-gradient(ellipse at 28% 22%, rgba(252, 156, 38, 0.16), transparent 55%),
+        linear-gradient(180deg, rgba(8, 6, 5, 0.6) 0%, rgba(8, 6, 5, 0.32) 42%, rgba(8, 6, 5, 0.78) 100%);
+}
+
+.hero-grain {
+    position: absolute;
+    inset: 0;
+    opacity: 0.05;
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    max-width: 900px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* --- Hero badge pill --- */
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.28);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    padding: 9px 20px;
+    border-radius: 30px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 26px;
+    color: #ffe8c9;
+}
+
+/* --- Hero entrance animation (staggered via inline animation-delay) --- */
+.reveal-hero {
+    opacity: 0;
+    animation: heroFadeUp 0.9s cubic-bezier(0.25, 0.8, 0.25, 1) forwards;
+}
+
+@keyframes heroFadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(26px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Big Hero Typography */
+.Homepage-Heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 4.3rem;
+    /* Big */
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    line-height: 1.1;
+    margin-bottom: 1.2rem;
+    text-shadow: 2px 2px 16px rgba(0, 0, 0, 0.45);
+    /* Shadow to pop */
+}
+
+.text-gradient {
+    background: linear-gradient(90deg, #fc9c26, #ff7a45 45%, #ff4d8d);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Subtext */
+.Homepage-Subtext {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 400;
+    letter-spacing: 1.5px;
+    margin-bottom: 3rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 700px;
+}
+
+@media (max-width: 576px) {
+    .Homepage-Heading {
+        font-size: 2.6rem;
+        letter-spacing: 1.5px;
+    }
+
+    .Homepage-Subtext {
+        font-size: 1rem;
+        margin-bottom: 2rem;
+    }
+
+    .hero-badge {
+        font-size: 10px;
+        padding: 7px 14px;
+    }
+}
+
+/* --- Buttons (Pill Shaped) --- */
+.btn-wrapper {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+/* Primary "Plan a Trip" Button */
+.btn-primary-custom {
+    background-color: #fc9c26;
+    color: #1a1711;
+    border: none;
+    padding: 15px 35px;
+    border-radius: 50px;
+    /* Pill shape */
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(252, 156, 38, 0.4);
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary-custom:hover {
+    background-color: #e58a1f;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(252, 156, 38, 0.6);
+    text-decoration: none;
+    color: #1a1711;
+}
+
+/* Secondary "Explore" Button */
+.btn-secondary-custom {
+    background-color: transparent;
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.7);
+    padding: 13px 35px;
+    border-radius: 50px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    transition: all 0.3s ease;
+    text-decoration: none;
+    display: inline-block;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-primary-custom::before,
+.btn-secondary-custom::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+    transform: skewX(-20deg);
+    transition: left 0.6s ease;
+}
+
+.btn-primary-custom:hover::before,
+.btn-secondary-custom:hover::before {
+    left: 125%;
+}
+
+.btn-secondary-custom:hover {
+    background-color: white;
+    color: black;
+    transform: translateY(-3px);
+    text-decoration: none;
+}
+
+
+/* --- Other Section fixes to match --- */
+.destination-bg-container,
+.Spiritual-bg-container,
+.Tour-Guide-bg-container,
+.Travel-Tips-Bg-container,
+.ai-chatbot-bg-container {
+    background-color: #fcfcf5;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 80px 0;
+    /* Added padding to account for fixed navbar */
+}
+
+.section-heading {
+    font-family: 'Playfair Display', serif;
+    color: #2c2c2c;
+    font-weight: 700;
+    font-size: 2.5rem;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+/* Cards */
+.card {
+    border: none;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* --- Chatbot Specific --- */
+.ai-chatbot-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #2c2c2c;
+}
+
+.ai-chatbot-subtext {
+    color: #666;
+    font-family: 'Roboto', sans-serif;
+}
+
+.ai-chatbot-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+}
+
+.ai-chatbot-messages {
+    padding: 24px;
+    height: 480px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    background-color: #fbfaf6;
+    scrollbar-width: thin;
+    scrollbar-color: #f0d9b5 transparent;
+}
+
+.ai-chatbot-messages::-webkit-scrollbar {
+    width: 6px;
+}
+
+.ai-chatbot-messages::-webkit-scrollbar-thumb {
+    background-color: #f0d9b5;
+    border-radius: 6px;
+}
+
+.ai-chatbot-input {
+    padding: 16px;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+    background-color: #ffffff;
+}
+
+.ai-chatbot-input .form-control {
+    border-radius: 10px;
+    padding: 10px 14px;
+    border: 1px solid #e5e0d5;
+}
+
+.ai-chatbot-input .form-control:focus {
+    border-color: #fc9c26;
+    box-shadow: 0 0 0 3px rgba(252, 156, 38, 0.15);
+}
+
+.ai-chatbot-input .btn-warning {
+    border-radius: 10px;
+    font-weight: 600;
+    padding: 10px 20px;
+}
+
+.msg-row {
+    display: flex;
+    align-items: flex-end;
+    margin-bottom: 14px;
+    max-width: 100%;
+}
+
+.msg-row.user-row {
+    justify-content: flex-end;
+}
+
+.msg-row.bot-row {
+    justify-content: flex-start;
+}
+
+.msg-avatar {
+    flex: 0 0 32px;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fc9c26, #ff7a45);
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    margin-right: 8px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.15);
+}
+
+.user-message {
+    background-color: #fc9c26;
+    color: #241a00;
+    padding: 12px 16px;
+    border-radius: 14px 14px 2px 14px;
+    max-width: 78%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    word-wrap: break-word;
+}
+
+.bot-message {
+    background-color: #ffffff;
+    padding: 12px 16px;
+    border-radius: 14px 14px 14px 2px;
+    max-width: 78%;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    word-wrap: break-word;
+    line-height: 1.5;
+}
+
+.bot-message p {
+    margin: 0 0 8px;
+}
+
+.bot-message p:last-child {
+    margin-bottom: 0;
+}
+
+.bot-message .chat-msg-list {
+    margin: 4px 0 8px;
+    padding-left: 20px;
+}
+
+.bot-message .chat-msg-list:last-child {
+    margin-bottom: 0;
+}
+
+/* Structured itinerary reply — wide planner card layout instead of a bubble */
+.bot-message-plan {
+    background: transparent;
+    box-shadow: none;
+    padding: 0;
+    max-width: 100%;
+    width: 100%;
+}
+
+.chat-plan-intro,
+.bot-message-plan > p {
+    background-color: #ffffff;
+    padding: 12px 16px;
+    border-radius: 14px 14px 14px 2px;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    margin-bottom: 12px;
+    display: inline-block;
+}
+
+.chat-plan-days {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+    margin-top: 4px;
+}
+
+.chat-plan-day-card {
+    background-color: #ffffff;
+    border-radius: 14px;
+    border-left: 4px solid #fc9c26;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.07);
+    padding: 14px 16px;
+}
+
+.chat-plan-day-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+}
+
+.chat-plan-day-num {
+    background-color: #fc9c26;
+    color: #fff;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 20px;
+    white-space: nowrap;
+}
+
+.chat-plan-day-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #2c2c2c;
+    font-size: 15px;
+}
+
+.chat-plan-day-card .chat-plan-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.chat-plan-day-card .chat-plan-list li {
+    position: relative;
+    padding-left: 18px;
+    margin-bottom: 8px;
+    font-size: 14px;
+    line-height: 1.45;
+    color: #3a3a3a;
+}
+
+.chat-plan-day-card .chat-plan-list li::before {
+    content: "📍";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 11px;
+}
+
+.chat-plan-day-card .chat-plan-list li:last-child {
+    margin-bottom: 0;
+}
+
+.chat-plan-tips {
+    margin-top: 14px;
+    background-color: #fff6e8;
+    border-radius: 14px;
+    padding: 14px 16px;
+}
+
+.chat-plan-tips h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: #8a5a00;
+    margin-bottom: 8px;
+}
+
+.chat-plan-tips ul {
+    margin: 0;
+    padding-left: 18px;
+}
+
+.chat-plan-tips li {
+    font-size: 13.5px;
+    color: #5c4300;
+    margin-bottom: 4px;
+}
+
+/* Typing indicator */
+.typing-indicator {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 14px 16px !important;
+}
+
+.typing-indicator span {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background-color: #cfc6b3;
+    animation: typingBounce 1.3s infinite ease-in-out;
+}
+
+.typing-indicator span:nth-child(2) {
+    animation-delay: 0.15s;
+}
+
+.typing-indicator span:nth-child(3) {
+    animation-delay: 0.3s;
+}
+
+@keyframes typingBounce {
+
+    0%,
+    60%,
+    100% {
+        transform: translateY(0);
+        opacity: 0.5;
+    }
+
+    30% {
+        transform: translateY(-5px);
+        opacity: 1;
+    }
+}
+
+/* Quick reply chips */
+.chat-quick-replies {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0 24px 16px;
+    background-color: #fbfaf6;
+}
+
+.chat-chip {
+    background-color: #fff;
+    border: 1px solid #f0d9b5;
+    color: #8a5a00;
+    font-size: 12.5px;
+    font-weight: 600;
+    padding: 7px 14px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    white-space: nowrap;
+}
+
+.chat-chip:hover {
+    background-color: #fc9c26;
+    color: #fff;
+    border-color: #fc9c26;
+}
+
+/* --- Floating AI Assistant Widget (home page) --- */
+.chat-fab {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fc9c26, #ff7a45);
+    color: #fff;
+    border: none;
+    font-size: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 8px 24px rgba(252, 156, 38, 0.5);
+    cursor: pointer;
+    z-index: 1050;
+    transition: transform 0.25s ease;
+    animation: chatFabPulse 2.2s ease-out 3;
+}
+
+.chat-fab:hover {
+    transform: scale(1.08);
+}
+
+.chat-fab.active {
+    transform: rotate(90deg);
+    animation: none;
+}
+
+.chat-fab .fa-comment-dots {
+    display: inline-block;
+}
+
+.chat-fab.active .fa-comment-dots::before {
+    content: "\f00d";
+    /* fa-times */
+    font-family: "Font Awesome 5 Free";
+    font-weight: 900;
+}
+
+@keyframes chatFabPulse {
+    0% {
+        box-shadow: 0 8px 24px rgba(252, 156, 38, 0.5), 0 0 0 0 rgba(252, 156, 38, 0.55);
+    }
+    70% {
+        box-shadow: 0 8px 24px rgba(252, 156, 38, 0.5), 0 0 0 18px rgba(252, 156, 38, 0);
+    }
+    100% {
+        box-shadow: 0 8px 24px rgba(252, 156, 38, 0.5), 0 0 0 0 rgba(252, 156, 38, 0);
+    }
+}
+
+/* Speech-bubble teaser that points at the FAB */
+.chat-teaser {
+    position: fixed;
+    bottom: 42px;
+    right: 116px;
+    max-width: 250px;
+    background: #fff;
+    color: #2c2c2c;
+    padding: 12px 30px 12px 14px;
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+    font-family: 'Roboto', sans-serif;
+    font-size: 13.5px;
+    font-weight: 500;
+    line-height: 1.4;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    z-index: 1049;
+    cursor: pointer;
+    opacity: 0;
+    transform: translateX(12px) scale(0.95);
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.chat-teaser.show {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+    pointer-events: auto;
+}
+
+.chat-teaser::after {
+    content: "";
+    position: absolute;
+    right: -7px;
+    bottom: 26px;
+    width: 14px;
+    height: 14px;
+    background: #fff;
+    transform: rotate(45deg);
+    box-shadow: 3px -3px 6px rgba(0, 0, 0, 0.04);
+}
+
+.chat-teaser-emoji {
+    font-size: 20px;
+    flex: 0 0 auto;
+}
+
+.chat-teaser-close {
+    position: absolute;
+    top: 4px;
+    right: 8px;
+    background: transparent;
+    border: none;
+    color: #999;
+    font-size: 16px;
+    line-height: 1;
+    cursor: pointer;
+    padding: 2px;
+}
+
+.chat-teaser-close:hover {
+    color: #333;
+}
+
+@media (max-width: 480px) {
+    .chat-teaser {
+        right: 20px;
+        bottom: 116px;
+        max-width: calc(100vw - 40px);
+    }
+
+    .chat-teaser::after {
+        right: 24px;
+        bottom: -7px;
+        transform: rotate(135deg);
+    }
+
+    /* Keep the hero's scroll cue clear of the chat FAB/teaser cluster */
+    .scroll-down-arrow {
+        right: auto;
+        left: 20px;
+        bottom: 20px;
+        width: 52px;
+        height: 52px;
+    }
+}
+
+.chat-widget-panel {
+    position: fixed;
+    bottom: 116px;
+    right: 26px;
+    width: 380px;
+    max-width: calc(100vw - 32px);
+    height: 560px;
+    max-height: calc(100vh - 140px);
+    background-color: #fff;
+    border-radius: 20px;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    z-index: 1049;
+    opacity: 0;
+    transform: translateY(20px) scale(0.97);
+    pointer-events: none;
+    transition: all 0.25s ease;
+}
+
+.chat-widget-panel.open {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
+}
+
+.chat-widget-panel .ai-chatbot-card {
+    height: 100%;
+    border-radius: 0;
+}
+
+.chat-widget-panel .ai-chatbot-messages {
+    height: auto;
+    flex: 1;
+}
+
+.chat-widget-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 18px;
+    background: linear-gradient(135deg, #2c2c2c, #4a4a4a);
+    color: #fff;
+}
+
+.chat-widget-header-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.chat-widget-header-info .msg-avatar {
+    margin-right: 0;
+}
+
+.chat-widget-title {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 15px;
+    line-height: 1.2;
+}
+
+.chat-widget-subtitle {
+    font-size: 11.5px;
+    color: #d8d0c0;
+}
+
+.chat-widget-close {
+    background: transparent;
+    border: none;
+    color: #fff;
+    font-size: 20px;
+    line-height: 1;
+    cursor: pointer;
+    opacity: 0.8;
+}
+
+.chat-widget-close:hover {
+    opacity: 1;
+}
+
+@media (max-width: 480px) {
+    .chat-widget-panel {
+        right: 16px;
+        bottom: 92px;
+        width: calc(100vw - 32px);
+    }
+
+    .chat-fab {
+        right: 16px;
+        bottom: 16px;
+    }
+}
+
+/* --- Tour Guide Section (Improved Aesthetic) --- */
+.Tour-Guide-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    /* Stronger curve as requested */
+    border: 1px solid rgba(0, 0, 0, 0.05);
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.05);
+    /* Soft, professional shadow */
+    overflow: hidden;
+    position: relative;
+}
+
+.Tour-Guide-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+}
+
+.Tour-Guide-card-image {
+    width: 130px;
+    height: 130px;
+    border-radius: 50%;
+    /* Perfect Circle */
+    object-fit: cover;
+    border: 3px solid #fc9c26;
+    padding: 3px;
+    background-color: white;
+    margin: 25px auto 15px auto;
+    /* Centered with top spacing */
+    box-shadow: 0 5px 15px rgba(252, 156, 38, 0.2);
+}
+
+.Tour-Guide-card-heading {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 1.4rem;
+    color: #2c3e50;
+    margin-bottom: 5px;
+}
+
+.guide-location {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 0.85rem;
+    color: #7f8c8d;
+    margin-bottom: 15px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.Tour-Guide-card-paragraph {
+    font-family: 'Roboto', sans-serif;
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.6;
+    margin-bottom: 20px;
+    padding: 0 20px;
+    flex-grow: 1;
+    /* Pushes button to bottom */
+}
+
+.Tour-Guide-card .btn {
+    border-radius: 50px;
+    padding: 10px 25px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin: 0 20px 25px 20px;
+    /* Bottom margin */
+    text-transform: uppercase;
+    font-size: 0.8rem;
+}
+
+/* --- Scroll Down Arrow (Aesthetic Bubble) --- */
+.scroll-down-arrow {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    width: 65px;
+    height: 65px;
+    background: rgba(20, 20, 23, 0.6);
+    /* Dark Glass */
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    cursor: pointer;
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2), inset 0 0 15px rgba(255, 255, 255, 0.05);
+    /* Deep depth */
+    animation: floatBubble 3s ease-in-out infinite;
+    transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+    z-index: 100;
+}
+
+.scroll-down-arrow:hover {
+    background: #fc9c26;
+    /* Brand Orange */
+    box-shadow: 0 15px 35px rgba(252, 156, 38, 0.4);
+    border-color: transparent;
+}
+
+.scroll-down-arrow i {
+    color: white;
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.scroll-down-arrow:hover i {
+    transform: translateY(3px);
+    /* Subtle nudge down on hover */
+}
+
+/* Floating Animation */
+@keyframes floatBubble {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+/* --- Destination Page Specifics --- */
+.destination-card-image {
+    height: 250px;
+    width: 100%;
+    object-fit: cover;
+    border-top-left-radius: calc(0.25rem - 1px);
+    border-top-right-radius: calc(0.25rem - 1px);
+}
+
+.destination-bg-container .card {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+
+.destination-bg-container .card-body {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.destination-bg-container .card-text {
+    flex-grow: 1;
+    /* Pushes button to bottom */
+}
+
+/* --- Map: shared pin / legend / popup styling (home map + itinerary map) --- */
+.map-pin-icon {
+    background: transparent;
+    border: none;
+}
+
+.map-pin {
+    width: 28px;
+    height: 28px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+    border: 2px solid #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.map-pin span {
+    transform: rotate(45deg);
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    line-height: 1;
+}
+
+.map-popup {
+    text-align: center;
+    min-width: 140px;
+}
+
+.map-popup-link {
+    display: inline-block;
+    margin-top: 4px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fc9c26;
+}
+
+.map-popup-link:hover {
+    color: #d97f0e;
+    text-decoration: none;
+}
+
+.map-legend {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 10px 14px;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.15);
+    font-family: 'Roboto', sans-serif;
+    max-width: 200px;
+}
+
+.map-legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #333;
+    margin-bottom: 5px;
+}
+
+.map-legend-item:last-child {
+    margin-bottom: 0;
+}
+
+.map-legend-swatch {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 10px;
+    flex: 0 0 18px;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.25);
+}
+
+.map-legend-note {
+    color: #666;
+    font-style: italic;
+}
+
+.map-legend-line {
+    width: 20px;
+    height: 4px;
+    border-radius: 2px;
+    display: inline-block;
+    flex: 0 0 20px;
+}
+
+.itinerary-detail-para {
+    margin-bottom: 10px;
+}
+
+.itinerary-detail-para:last-child {
+    margin-bottom: 0;
+}
+
+#home-map,
+#map {
+    cursor: pointer;
+}
+
+/* --- Itinerary day cards & city dropdown --- */
+.itinerary-day-badge {
+    display: inline-block;
+    color: #fff;
+    font-weight: 700;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: 20px;
+}
+
+.itinerary-day-card {
+    transition: transform 0.2s ease;
+}
+
+.itinerary-day-card:hover {
+    transform: translateX(2px);
+}
+
+#cityInput:invalid {
+    color: #777;
+}
+
+/* --- Scroll reveal --- */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal-on-scroll.revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* --- Section eyebrow label (small kicker above headings) --- */
+.section-eyebrow {
+    display: inline-block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    color: #fc9c26;
+    margin-bottom: 8px;
+}
+
+/* --- Stats bar --- */
+.stats-bar {
+    background-color: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0;
+    padding: 36px 20px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    position: relative;
+    z-index: 2;
+}
+
+.stat-item {
+    flex: 1 1 160px;
+    text-align: center;
+    padding: 10px 24px;
+    border-right: 1px solid #eee;
+}
+
+.stat-item:last-child {
+    border-right: none;
+}
+
+.stat-number {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    color: #fc9c26;
+    line-height: 1.1;
+}
+
+.stat-label {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #777;
+    margin-top: 4px;
+}
+
+@media (max-width: 767px) {
+    .stat-item {
+        border-right: none;
+        border-bottom: 1px solid #eee;
+        flex: 1 1 45%;
+    }
+
+    .stat-item:last-child,
+    .stat-item:nth-last-child(2) {
+        border-bottom: none;
+    }
+}
+
+/* --- Explore by Category cards --- */
+.category-section {
+    background-color: #fcfcf5;
+}
+
+.category-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    background: #fff;
+    border-radius: 18px;
+    padding: 32px 16px;
+    height: 100%;
+    text-decoration: none;
+    color: inherit;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+    border: 1px solid rgba(0, 0, 0, 0.04);
+}
+
+.category-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 16px 34px rgba(0, 0, 0, 0.12);
+    text-decoration: none;
+    color: inherit;
+}
+
+.category-icon {
+    width: 64px;
+    height: 64px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 28px;
+    margin-bottom: 16px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+}
+
+.category-card h5 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    color: #2c2c2c;
+    margin-bottom: 6px;
+}
+
+.category-card p {
+    font-size: 13px;
+    color: #888;
+    margin-bottom: 0;
+}
+
+/* --- Features / Why us section --- */
+.features-section {
+    background-color: #fff;
+}
+
+.feature-item {
+    text-align: center;
+    padding: 0 12px;
+}
+
+.feature-icon {
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #fff3e0, #ffe4c4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    margin: 0 auto 16px;
+    box-shadow: inset 0 0 0 2px rgba(252, 156, 38, 0.15);
+}
+
+.feature-item h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 16px;
+    color: #2c2c2c;
+    margin-bottom: 8px;
+}
+
+.feature-item p {
+    font-size: 13px;
+    color: #888;
+    max-width: 220px;
+    margin: 0 auto;
+}
+
+/* --- CTA banner --- */
+.cta-banner {
+    background: linear-gradient(120deg, #fc9c26, #ff7a45);
+    text-align: center;
+    padding: 70px 20px;
+    color: #fff;
+}
+
+.cta-banner h2 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 700;
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.cta-banner p {
+    font-family: 'Roboto', sans-serif;
+    font-size: 15px;
+    margin-bottom: 28px;
+    opacity: 0.95;
+}
+
+.cta-banner .btn-primary-custom {
+    background-color: #1a1711;
+    color: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.25);
+}
+
+.cta-banner .btn-primary-custom:hover {
+    background-color: #000;
+    color: #fff;
+}
+
+/* --- Footer --- */
+.site-footer {
+    background-color: #1a1711;
+    color: rgba(255, 255, 255, 0.7);
+    padding: 56px 0 20px;
+    font-family: 'Roboto', sans-serif;
+}
+
+.site-footer h5 {
+    font-family: 'Playfair Display', serif;
+    color: #fff;
+    margin-bottom: 12px;
+}
+
+.site-footer h6 {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: #fc9c26;
+    margin-bottom: 14px;
+}
+
+.site-footer p {
+    font-size: 14px;
+    line-height: 1.7;
+}
+
+.site-footer a {
+    color: rgba(255, 255, 255, 0.7);
+    font-size: 14px;
+    line-height: 2.2;
+    display: inline-block;
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.site-footer a:hover {
+    color: #fc9c26;
+}
+
+.site-footer hr {
+    border-color: rgba(255, 255, 255, 0.1);
+    margin: 30px 0 16px;
+}
+
+.site-footer .footer-bottom {
+    color: rgba(255, 255, 255, 0.45);
+    font-size: 12.5px;
+}

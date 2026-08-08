@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maharashtra Tour Guide</title>
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+</head>
+
+<body>
+
+  <!-- Glassmorphic Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <a class="navbar-brand" href="index.html">
+      <img
+        src="https://static.vecteezy.com/system/resources/thumbnails/028/898/066/small_2x/indian-marathi-man-showing-namaste-or-welcome-gesture-eps-10-file-vector.jpg"
+        class="navbar-image" alt="Logo">
+      <p class="navbar-heading-text">Maharashtra Tour Guide</p>
+    </a>
+
+    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <div class="navbar-nav ml-auto">
+        <a class="nav-link active" href="index.html">Home</a>
+        <a class="nav-link" href="destinations.html">Destinations</a>
+        <a class="nav-link" href="itinerary.html">AI Itinerary</a>
+        <a class="nav-link" href="chatbot.html">AI Assistant</a>
+        <a class="nav-link" href="guides.html">Hire Guide</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <div class="BackgroundHomePage" id="hero">
+    <div class="hero-media">
+      <div class="hero-bg-image"></div>
+      <div class="hero-glow hero-glow-1"></div>
+      <div class="hero-glow hero-glow-2"></div>
+      <div class="hero-grain"></div>
+      <div class="hero-gradient-overlay"></div>
+    </div>
+
+    <div class="hero-content">
+      <span class="hero-badge reveal-hero" style="animation-delay: 0.1s;">✨ AI-Powered Trip Planning</span>
+      <h1 class="Homepage-Heading reveal-hero" style="animation-delay: 0.25s;">Maharashtra<br><span
+          class="text-gradient">Unlimited</span></h1>
+      <p class="Homepage-Subtext reveal-hero" style="animation-delay: 0.4s;">From misty Sahyadri sunrises to golden
+        Konkan shores — forts, beaches, and divine spirituality, mapped into your perfect journey by AI.</p>
+
+      <div class="btn-wrapper reveal-hero" style="animation-delay: 0.55s;">
+        <a href="itinerary.html" class="btn-primary-custom"><i class="fas fa-route mr-2"></i>Plan a Trip</a>
+        <a href="destinations.html" class="btn-secondary-custom"><i class="fas fa-compass mr-2"></i>Explore
+          Destinations</a>
+      </div>
+    </div>
+
+    <div class="scroll-down-arrow" onclick="scrollToMap()">
+      <i class="fas fa-chevron-down"></i>
+    </div>
+  </div>
+
+  <!-- Stats Bar -->
+  <div class="stats-bar reveal-on-scroll">
+    <div class="stat-item">
+      <div class="stat-number">40+</div>
+      <div class="stat-label">Destinations</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">6</div>
+      <div class="stat-label">Categories</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">24/7</div>
+      <div class="stat-label">AI Assistant</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Free Planning</div>
+    </div>
+  </div>
+
+  <!-- Explore by Category -->
+  <div class="container-fluid py-5 category-section reveal-on-scroll">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">EXPLORE</span>
+      <h2 class="section-heading text-uppercase"
+        style="font-family: 'Playfair Display', serif; font-weight: 700; color: #2c2c2c; letter-spacing: 2px;">Find
+        Your Kind of Adventure</h2>
+      <p class="text-muted" style="font-family: 'Roboto', sans-serif;">Six ways to experience Maharashtra — pick your
+        vibe</p>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-6 col-md-4 mb-4">
+          <a href="beachsection.html" class="category-card">
+            <div class="category-icon" style="background: linear-gradient(135deg, #74c0fc, #1c7ed6);">🏖️</div>
+            <h5>Beaches</h5>
+            <p>Sun, surf & the Konkan coastline</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 mb-4">
+          <a href="hillstationsection.html" class="category-card">
+            <div class="category-icon" style="background: linear-gradient(135deg, #69db7c, #2f9e44);">⛰️</div>
+            <h5>Hill Stations</h5>
+            <p>Cool climates & Sahyadri views</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 mb-4">
+          <a href="heritagesection.html" class="category-card">
+            <div class="category-icon" style="background: linear-gradient(135deg, #d0a4f5, #ae3ec9);">🏛️</div>
+            <h5>Heritage</h5>
+            <p>Forts, caves & ancient stories</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 mb-4">
+          <a href="spiritualsection.html" class="category-card">
+            <div class="category-icon" style="background: linear-gradient(135deg, #ffc078, #f08c00);">🕉️</div>
+            <h5>Spiritual</h5>
+            <p>Temples & sacred pilgrim trails</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 mb-4">
+          <a href="wildlifesection.html" class="category-card">
+            <div class="category-icon" style="background: linear-gradient(135deg, #ff8fa3, #e64980);">🐅</div>
+            <h5>Wildlife</h5>
+            <p>Tiger reserves & national parks</p>
+          </a>
+        </div>
+        <div class="col-6 col-md-4 mb-4">
+          <a href="trekkingsection.html" class="category-card">
+            <div class="category-icon" style="background: linear-gradient(135deg, #63e6be, #0ca678);">🥾</div>
+            <h5>Trekking</h5>
+            <p>Peaks, plateaus & monsoon trails</p>
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Explore Map Section -->
+  <div id="map-section" class="container-fluid py-5 reveal-on-scroll" style="background-color: #fff;">
+    <div class="text-center mb-5 mt-4">
+      <span class="section-eyebrow">MAP IT OUT</span>
+      <h2 class="section-heading text-uppercase"
+        style="font-family: 'Playfair Display', serif; font-weight: 700; color: #2c2c2c; letter-spacing: 2px;">Your
+        Dream Trip Starts Now</h2>
+      <p class="text-muted" style="font-family: 'Roboto', sans-serif;">Explore the map to find your next adventure in
+        Maharashtra</p>
+    </div>
+
+    <div class="container">
+      <div id="home-map"
+        style="height: 600px; width: 100%; border-radius: 16px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);"></div>
+    </div>
+  </div>
+
+  <!-- Why Sahyadri / Features -->
+  <div class="container-fluid py-5 features-section reveal-on-scroll">
+    <div class="text-center mb-5">
+      <span class="section-eyebrow">WHY SAHYADRI</span>
+      <h2 class="section-heading text-uppercase"
+        style="font-family: 'Playfair Display', serif; font-weight: 700; color: #2c2c2c; letter-spacing: 2px;">
+        Planning Made Effortless</h2>
+    </div>
+    <div class="container">
+      <div class="row">
+        <div class="col-6 col-md-3 mb-4 feature-item">
+          <div class="feature-icon">🤖</div>
+          <h6>AI Travel Assistant</h6>
+          <p>Chat with Sahyadri for instant, local recommendations.</p>
+        </div>
+        <div class="col-6 col-md-3 mb-4 feature-item">
+          <div class="feature-icon">🗓️</div>
+          <h6>Smart Itineraries</h6>
+          <p>Day-by-day plans generated in seconds, tailored to you.</p>
+        </div>
+        <div class="col-6 col-md-3 mb-4 feature-item">
+          <div class="feature-icon">🗺️</div>
+          <h6>Interactive Maps</h6>
+          <p>Every stop and route plotted before you set off.</p>
+        </div>
+        <div class="col-6 col-md-3 mb-4 feature-item">
+          <div class="feature-icon">🧑‍✈️</div>
+          <h6>Local Guides</h6>
+          <p>Connect with guides who know the hidden gems.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA Banner -->
+  <div class="cta-banner reveal-on-scroll">
+    <h2>Ready to Discover Maharashtra?</h2>
+    <p>Let Sahyadri build your perfect itinerary in under a minute.</p>
+    <a href="itinerary.html" class="btn-primary-custom">Plan My Trip Now</a>
+  </div>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5>Maharashtra Tour Guide</h5>
+          <p>Your AI-powered companion for exploring forts, beaches, hill stations, and spiritual heartlands across
+            Maharashtra.</p>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6>Quick Links</h6>
+          <div class="d-flex flex-column">
+            <a href="destinations.html">Destinations</a>
+            <a href="itinerary.html">AI Itinerary</a>
+            <a href="chatbot.html">AI Assistant</a>
+            <a href="guides.html">Hire a Guide</a>
+          </div>
+        </div>
+        <div class="col-md-4 mb-4">
+          <h6>About</h6>
+          <p>Built with ❤️ by Team Codeyatri for the Buildathon.</p>
+        </div>
+      </div>
+      <hr>
+      <p class="text-center footer-bottom mb-0">© 2026 Maharashtra Tour Guide. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- Leaflet CSS -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="" />
+
+  <!-- Scripts -->
+  <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/popper.js@1.16.1/dist/umd/popper.min.js"></script>
+  <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Floating AI Travel Assistant -->
+  <div id="chatTeaser" class="chat-teaser">
+    <button id="chatTeaserClose" class="chat-teaser-close" aria-label="Dismiss">&times;</button>
+    <span class="chat-teaser-emoji">🤖</span>
+    <span>Hi! Need help planning? Chat with me!</span>
+  </div>
+  <button id="chatFabBtn" class="chat-fab" aria-label="Open AI Travel Assistant">
+    <i class="fas fa-comment-dots"></i>
+  </button>
+
+  <div id="chatWidgetPanel" class="chat-widget-panel">
+    <div class="ai-chatbot-card">
+      <div class="chat-widget-header">
+        <div class="chat-widget-header-info">
+          <div class="msg-avatar">🌿</div>
+          <div>
+            <div class="chat-widget-title">Sahyadri</div>
+            <div class="chat-widget-subtitle">Your AI Travel Guide</div>
+          </div>
+        </div>
+        <button id="chatWidgetClose" class="chat-widget-close" aria-label="Close chat">&times;</button>
+      </div>
+
+      <div class="ai-chatbot-messages" id="chatMessages">
+        <div class="msg-row bot-row">
+          <div class="msg-avatar">🌿</div>
+          <p class="bot-message">Hello! 👋 I can help you plan trips across Maharashtra. Ask me anything!</p>
+        </div>
+      </div>
+
+      <div class="chat-quick-replies" id="chatQuickReplies">
+        <button type="button" class="chat-chip" onclick="quickAsk('Plan a 3-day trip to Mahabaleshwar')">3-day trip to Mahabaleshwar</button>
+        <button type="button" class="chat-chip" onclick="quickAsk('Best hill stations near Pune')">Hill stations near Pune</button>
+        <button type="button" class="chat-chip" onclick="quickAsk('When is the best time to visit Konkan?')">Best time for Konkan</button>
+      </div>
+
+      <div class="ai-chatbot-input d-flex">
+        <input type="text" id="userInput" class="form-control" placeholder="Ask Sahyadri anything..." />
+        <button id="chatSendBtn" class="btn btn-warning ml-2" onclick="sendMessage()">Send</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+
+</html>
